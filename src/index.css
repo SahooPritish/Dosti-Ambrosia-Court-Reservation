@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root, [data-theme="light"] {
+    /* Court Green — primary brand */
+    --color-primary: #1a6b3c;
+    --color-primary-hover: #145530;
+    --color-primary-light: #e8f5ee;
+    --color-primary-border: #a8d5b8;
+
+    /* Rally Yellow — accent */
+    --color-accent: #f5c518;
+    --color-accent-hover: #e0b315;
+
+    /* Surfaces */
+    --color-bg: #f2f5f2;
+    --color-surface: #ffffff;
+    --color-surface-2: #f8fbf8;
+    --color-surface-offset: #edf2ed;
+    --color-border: rgba(0,0,0,0.09);
+    --color-divider: rgba(0,0,0,0.06);
+
+    /* Text */
+    --color-text: #1a201a;
+    --color-text-muted: #556655;
+    --color-text-faint: #94a894;
+    --color-text-inverse: #ffffff;
+
+    /* Sport colors */
+    --color-pickleball: #1a6b3c;
+    --color-pickleball-bg: #e8f5ee;
+    --color-badminton: #b85c00;
+    --color-badminton-bg: #fff0e0;
+
+    /* Status colors */
+    --color-pending: #b07800;
+    --color-pending-bg: #fff8e0;
+    --color-confirmed: #1a6b3c;
+    --color-confirmed-bg: #e8f5ee;
+    --color-cancelled: #b03030;
+    --color-cancelled-bg: #fdeaea;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.09);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.13);
+
+    /* Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+
+    /* Legacy CSS Variable Mappings */
+    --primary: var(--color-primary);
+    --primary-hover: var(--color-primary-hover);
+    --bg: var(--color-bg);
+    --surface: var(--color-surface);
+    --text: var(--color-text);
+    --text-muted: var(--color-text-muted);
+    --border: var(--color-border);
+    --success: var(--color-confirmed);
+    --warning: var(--color-pending);
+    --error: var(--color-cancelled);
+  }
+
+  [data-theme="dark"] {
+    --color-bg: #0e180f;
+    --color-surface: #152018;
+    --color-surface-2: #1c2b1e;
+    --color-surface-offset: #192419;
+    --color-border: rgba(255,255,255,0.09);
+    --color-divider: rgba(255,255,255,0.06);
+    --color-text: #ddeedd;
+    --color-text-muted: #7a9a7a;
+    --color-text-faint: #4a6a4a;
+    --color-text-inverse: #0e180f;
+    --color-primary: #4caf73;
+    --color-primary-hover: #3d9960;
+    --color-primary-light: #1a3020;
+    --color-accent: #f5c518;
+    --color-pickleball: #4caf73;
+    --color-pickleball-bg: #1a3020;
+    --color-badminton: #f08030;
+    --color-badminton-bg: #301800;
+    --color-pending: #e8b020;
+    --color-pending-bg: #302200;
+    --color-confirmed: #4caf73;
+    --color-confirmed-bg: #1a3020;
+    --color-cancelled: #e05050;
+    --color-cancelled-bg: #300808;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply min-h-screen overflow-x-hidden;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    .print-only {
+      display: block !important;
+    }
+    body {
+      background: white !important;
+      color: black !important;
+    }
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Custom UI refinements */
+.btn-primary {
+  @apply bg-[var(--color-primary)] text-white px-6 py-2.5 rounded-[var(--radius-full)] font-bold hover:bg-[var(--color-primary-hover)] transition-all shadow-sm active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.input-field {
+  @apply w-full bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-[var(--radius-lg)] px-4 py-2.5 focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent outline-none transition-all text-[var(--color-text)];
+}
+
+.badge {
+  @apply px-3 py-1 rounded-[var(--radius-full)] text-[10px] font-bold uppercase tracking-wider;
+}
+
+.glass-card {
+  @apply bg-[var(--color-surface)]/80 backdrop-blur-md border border-[var(--color-divider)] shadow-[var(--shadow-sm)];
+}
+
+.search-wrapper {
+  @apply relative flex items-center w-full max-w-md;
+}
+
+.search-wrapper .search-icon {
+  @apply absolute left-[0.9rem] pointer-events-none text-[var(--color-text-muted)] shrink-0 z-10;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+}
+
+.search-wrapper input {
+  @apply w-full pl-[2.8rem] pr-[1rem] min-h-[48px] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-xl)] shadow-[var(--shadow-sm)] outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all;
+}
+
+.app-footer {
+  @apply text-center py-10 px-4 mt-12 border-t border-[var(--color-divider)] text-[var(--color-text-faint)] text-[10px] leading-relaxed italic opacity-80;
+}
+
